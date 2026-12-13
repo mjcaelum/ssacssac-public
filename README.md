@@ -1,6 +1,6 @@
 # 싹싹
 
-서울환경연합 '씨앗의 숲' 캠페인 참가자를 위한 식물 키우기 웹서비스입니다. 씨앗을 신청해 받은 사람이 물 주는 날을 챙기고, 자라는 모습을 기록해 이웃과 나누도록 돕습니다. 카카오테크포임팩트 프로젝트로 만들었습니다.
+서울환경연합 '씨앗의 숲' 캠페인 참가자를 위한 식물 키우기 웹서비스입니다. 씨앗을 신청해 받은 사람이 물 주는 날을 챙기고, 자라는 모습을 기록해 이웃과 나누도록 돕습니다. 
 
 ## 무엇을 할 수 있나요
 
@@ -25,28 +25,7 @@
 - Next.js (App Router) · React · TypeScript · Tailwind CSS
 - Supabase (Postgres, RLS, Auth, Storage) · 카카오 로그인
 - Vercel 배포와 Cron (날씨 수집, 물 주기 푸시)
-- Capacitor (Android · iOS 앱 껍데기) · Firebase Cloud Messaging
 - 기상청 단기예보 (지역별 기온 안내)
-
-## 실행하기
-
-Node.js와 Supabase 프로젝트가 필요합니다.
-
-```bash
-npm ci
-cp .env.example .env.local   # 값 채우기
-npm run dev
-```
-
-- 환경 변수 이름과 설명은 `.env.example`에 있습니다.
-- DB는 `supabase/migrations/`의 SQL을 파일 이름 순서대로 적용하고, `supabase/seed/`의 CSV(식물 종, 지역)를 넣습니다.
-- 로컬에서 `DEV_LOGIN=1`을 주면 카카오 없이 `/auth/dev?as=a`로 로그인할 수 있습니다.
-
-```bash
-npm run typecheck   # 타입 검사
-npm test            # 단위 테스트
-npm run build       # 빌드
-```
 
 ## 폴더
 
