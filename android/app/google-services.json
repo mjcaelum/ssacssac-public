@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "823072167369",
+    "project_id": "idiots-6fbfb",
+    "storage_bucket": "idiots-6fbfb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:823072167369:android:2a3baeb0ea58b177094418",
+        "android_client_info": {
+          "package_name": "kr.seedforest.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCP59yutjz_frOImk3EKxiRBJJ_9n6nLj4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

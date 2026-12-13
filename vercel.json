@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["icn1"],
+  "crons": [
+    { "path": "/api/cron/weather", "schedule": "0 18 * * *" },
+    { "path": "/api/cron/water-push", "schedule": "0 23 * * *" },
+    { "path": "/api/cron/purge-groups", "schedule": "0 20 * * *" }
+  ]
+}

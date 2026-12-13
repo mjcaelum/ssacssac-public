@@ -1,0 +1,477 @@
+@import "tailwindcss";
+
+/*
+ * 디자인 토큰: Figma 로컬 변수(Color, Dimension)·텍스트 스타일·효과 스타일.
+ * 이름은 Figma 이름의 "/"와 공백을 "-"로 바꾼 것 (text/primary → text-text-primary, Body 1/Bold → text-body-1-bold).
+ * Tailwind 기본 색·반경·글자 크기는 지워서 토큰만 쓰게 한다.
+ * 간격(space/4~32)은 Tailwind 기본 간격 단위(4px)와 같아 따로 두지 않는다: space/16 = p-4, space/20 = p-5.
+ */
+@theme {
+  --color-*: initial;
+  --radius-*: initial;
+  --text-*: initial;
+  --shadow-*: initial;
+
+  /* 화면 좌우 여백(사용자 화면): 상단 바·글 20, 카드 목록 16. px-gutter, -mx-gutter, px-gutter-card 처럼 쓴다 */
+  --spacing-gutter: 20px;
+  --spacing-gutter-card: 16px;
+
+  /* Color · primitive */
+  --color-primitive-green-50: #eef9f2;
+  --color-primitive-green-100: #d5f1df;
+  --color-primitive-green-200: #a9e2c0;
+  --color-primitive-green-300: #72cf9a;
+  --color-primitive-green-400: #3dba76;
+  /* 서비스의 초록은 이 한 색으로 통일(2026-12-08, 예전 값 #1fa463). 진한 초록 자리(글자·선·아이콘·버튼·히어로)는 모두 500을 가리킨다.
+     50~200은 연한 바탕색이라 그대로 둔다. 600~900은 이제 쓰는 곳이 없다 */
+  --color-primitive-green-500: #47bb79;
+  --color-primitive-green-600: #178a52;
+  --color-primitive-green-700: #126e42;
+  --color-primitive-green-800: #0e5534;
+  --color-primitive-green-900: #0a3d26;
+  --color-primitive-lime-100: #f2fadc;
+  --color-primitive-lime-300: #d4ee8c;
+  --color-primitive-lime-500: #a8d93a;
+  --color-primitive-grey-0: #ffffff;
+  --color-primitive-grey-50: #f9fafb;
+  --color-primitive-grey-100: #f2f4f6;
+  --color-primitive-grey-200: #e5e8eb;
+  --color-primitive-grey-300: #d1d6db;
+  --color-primitive-grey-400: #b0b8c1;
+  --color-primitive-grey-500: #8b95a1;
+  --color-primitive-grey-600: #6b7684;
+  --color-primitive-grey-700: #4e5968;
+  --color-primitive-grey-800: #333d4b;
+  --color-primitive-grey-900: #191f28;
+  --color-primitive-red-50: #fde9ea;
+  --color-primitive-red-500: #f04452;
+  --color-primitive-orange-50: #fff6e6;
+  --color-primitive-orange-400: #ffb331;
+  --color-primitive-orange-700: #a85b00;
+  --color-primitive-brand-kakao: #fee500;
+  --color-primitive-brand-kakao-label: #191919;
+
+  /* Color · semantic */
+  --color-bg-default: var(--color-primitive-grey-0);
+  --color-bg-subtle: var(--color-primitive-grey-100);
+  --color-bg-elevated: var(--color-primitive-grey-50);
+  --color-bg-brand: var(--color-primitive-green-500);
+  --color-bg-brand-weak: var(--color-primitive-green-50);
+  --color-bg-brand-strong: var(--color-primitive-green-500);
+  --color-bg-accent-weak: var(--color-primitive-lime-100);
+  /* 홈 내 식물 히어로 카드(M-HM-02 2482:19756): 시안 변수 bg/hero·bg/hero-strong */
+  --color-bg-hero: var(--color-primitive-green-500);
+  --color-bg-hero-strong: var(--color-primitive-green-500);
+  /* 초록 버튼 바탕(Button primary · FAB · 화면 안 초록 버튼). 버튼이 아닌 초록(토글·체크·태그·배지)은 bg/brand 그대로 */
+  --color-bg-button: var(--color-primitive-green-500);
+  --color-bg-danger-weak: var(--color-primitive-red-50);
+  --color-bg-warning-weak: var(--color-primitive-orange-50);
+  --color-text-primary: var(--color-primitive-grey-900);
+  --color-text-secondary: var(--color-primitive-grey-700);
+  --color-text-tertiary: var(--color-primitive-grey-500);
+  --color-text-disabled: var(--color-primitive-grey-400);
+  --color-text-on-brand: var(--color-primitive-grey-0);
+  --color-text-brand: var(--color-primitive-green-500);
+  --color-text-danger: var(--color-primitive-red-500);
+  --color-border-default: var(--color-primitive-grey-200);
+  --color-border-strong: var(--color-primitive-grey-300);
+  --color-border-brand: var(--color-primitive-green-500);
+  /* 기본 아이콘은 글자와 같은 검정(2026-12-08, 예전에는 grey/700) */
+  --color-icon-default: var(--color-primitive-grey-900);
+  --color-icon-subtle: var(--color-primitive-grey-400);
+  --color-icon-brand: var(--color-primitive-green-500);
+  /* 오늘 물 줄 식물 버튼 (seed-forest-domain 4장): 브랜드 초록 하나 */
+  --color-button-water-today: var(--color-bg-brand);
+
+  /* 사진이 뜨기 전 회색 자리(.skeleton도 같은 색) */
+  --color-bg-placeholder: var(--color-primitive-grey-200);
+
+  /* 레이아웃: 모바일 화면 틀 최대 폭 480 → max-w-app (고정 막대·토스트·시트도 같은 폭) */
+  --container-app: 480px;
+
+  /* Dimension · radius */
+  --radius-xs: 6px; /* Tag·피드 카드 식물 딱지 6 */
+  --radius-thumb: 14px; /* 썸네일·물 주기 칸 14 */
+  --radius-card: 15px; /* 카드형 박스: 카드·배너·팝업·토스트·운영자 카드 (mj 요청 2026-12-08) */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-full: 999px;
+
+  /* 텍스트 스타일 (Noto Sans KR). 자간은 Figma % → em */
+  --text-display: 28px;
+  --text-display--line-height: 38px;
+  --text-display--letter-spacing: -0.025em;
+  --text-display--font-weight: 700;
+  /* Display 2 (홈 히어로 D+N, 2733:42993) */
+  --text-display-2: 32px;
+  --text-display-2--line-height: 40px;
+  --text-display-2--letter-spacing: -0.025em;
+  --text-display-2--font-weight: 700;
+  --text-title-1: 24px;
+  --text-title-1--line-height: 33px;
+  --text-title-1--letter-spacing: -0.02em;
+  --text-title-1--font-weight: 700;
+  
+  --text-title-1-mj: 22px;
+  --text-title-1-mj--line-height: 30px;
+  --text-title-1-mj--letter-spacing: -0.02em;
+  --text-title-1-mj--font-weight: 700;
+
+
+  --text-title-2: 20px;
+  --text-title-2--line-height: 28px;
+  --text-title-2--letter-spacing: -0.015em;
+  --text-title-2--font-weight: 700;
+  --text-title-3: 18px;
+  --text-title-3--line-height: 26px;
+  --text-title-3--letter-spacing: -0.01em;
+  --text-title-3--font-weight: 700;
+  --text-title-3-medium: 18px;
+  --text-title-3-medium--line-height: 26px;
+  --text-title-3-medium--letter-spacing: -0.01em;
+  --text-title-3-medium--font-weight: 500;
+  --text-body-1-bold: 16px;
+  --text-body-1-bold--line-height: 24px;
+  --text-body-1-bold--letter-spacing: -0.003em;
+  --text-body-1-bold--font-weight: 700;
+  --text-body-1-medium: 16px;
+  --text-body-1-medium--line-height: 24px;
+  --text-body-1-medium--letter-spacing: -0.003em;
+  --text-body-1-medium--font-weight: 500;
+  --text-body-1-regular: 16px;
+  --text-body-1-regular--line-height: 24px;
+  --text-body-1-regular--letter-spacing: -0.003em;
+  --text-body-1-regular--font-weight: 400;
+  --text-body-2-bold: 15px;
+  --text-body-2-bold--line-height: 22px;
+  --text-body-2-bold--letter-spacing: -0.002em;
+  --text-body-2-bold--font-weight: 700;
+  --text-body-2-medium: 15px;
+  --text-body-2-medium--line-height: 22px;
+  --text-body-2-medium--letter-spacing: -0.002em;
+  --text-body-2-medium--font-weight: 500;
+  --text-body-2-regular: 15px;
+  --text-body-2-regular--line-height: 22px;
+  --text-body-2-regular--letter-spacing: -0.002em;
+  --text-body-2-regular--font-weight: 400;
+  --text-label-bold: 14px;
+  --text-label-bold--line-height: 20px;
+  --text-label-bold--font-weight: 700;
+  --text-label-medium: 14px;
+  --text-label-medium--line-height: 20px;
+  --text-label-medium--font-weight: 500;
+  --text-label-regular: 14px;
+  --text-label-regular--line-height: 20px;
+  --text-label-regular--font-weight: 400;
+  --text-caption-1-medium: 13px;
+  --text-caption-1-medium--line-height: 18px;
+  --text-caption-1-medium--letter-spacing: 0.003em;
+  --text-caption-1-medium--font-weight: 500;
+  --text-caption-1-regular: 13px;
+  --text-caption-1-regular--line-height: 18px;
+  --text-caption-1-regular--letter-spacing: 0.003em;
+  --text-caption-1-regular--font-weight: 400;
+  /* Caption 1/Bold·Caption 2/Regular: 관리 홈 물 주기 배지·식물 타일(2733:43111) */
+  --text-caption-1-bold: 13px;
+  --text-caption-1-bold--line-height: 18px;
+  --text-caption-1-bold--letter-spacing: 0.003em;
+  --text-caption-1-bold--font-weight: 700;
+  --text-caption-2-regular: 12px;
+  --text-caption-2-regular--line-height: 16px;
+  --text-caption-2-regular--letter-spacing: 0.005em;
+  --text-caption-2-regular--font-weight: 400;
+  --text-caption-2-medium: 12px;
+  --text-caption-2-medium--line-height: 16px;
+  --text-caption-2-medium--letter-spacing: 0.005em;
+  --text-caption-2-medium--font-weight: 500;
+  --text-caption-2-bold: 12px;
+  --text-caption-2-bold--line-height: 16px;
+  --text-caption-2-bold--letter-spacing: 0.005em;
+  --text-caption-2-bold--font-weight: 700;
+  --text-caption-3-bold: 11px;
+  --text-caption-3-bold--line-height: 14px;
+  --text-caption-3-bold--letter-spacing: 0.01em;
+  --text-caption-3-bold--font-weight: 700;
+  --text-input-placeholder: 20px;
+  --text-input-placeholder--line-height: 28px;
+  --text-input-placeholder--letter-spacing: -0.015em;
+  --text-input-placeholder--font-weight: 500;
+
+  /* 효과 스타일 */
+  --shadow-card: 0 0 0 1px rgb(13 31 23 / 0.05), 0 4px 16px rgb(13 31 23 / 0.06);
+  --shadow-floating: 0 8px 24px rgb(13 51 31 / 0.14);
+  --shadow-material-bar: 0 -1px 0 rgb(13 31 23 / 0.05), 0 -6px 20px rgb(13 31 23 / 0.04);
+  /* 스타일 없이 컴포넌트에 직접 걸린 효과: Button/FAB(2482:36714), Overlay/Toast(2087:11024), BottomBar 알약(2482:35218) */
+  --shadow-fab: 0 4px 12px rgb(0 0 0 / 0.16);
+  --shadow-toast: 0 6px 20px rgb(0 0 0 / 0.16);
+  --shadow-bottom-bar: 0 6px 16px rgb(25 31 40 / 0.06);
+  /* 관리 홈 씨앗 박사 말풍선(꼬리까지 같이 그림자, 6059:14197) */
+  --drop-shadow-bubble: 0 2px 4px rgb(26 38 26 / 0.06);
+}
+
+@theme inline {
+  --font-sans: var(--font-noto-sans-kr), system-ui, sans-serif;
+}
+
+/* 움직임 토큰. 곡선: 강한 ease-out, iOS 시트 곡선. static: 클래스에서 안 써도 :root에 늘 둔다(.sheet·.rise가 var로 씀) */
+@theme static {
+  --ease-enter: cubic-bezier(0.23, 1, 0.32, 1); /* 들어오기·나가기, 기본 */
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1); /* 시트, 키보드를 따라가는 버튼 */
+  --motion-fast: 160ms; /* 흐림↔진함, 글자 겹쳐 바꾸기 */
+  --motion-base: 240ms; /* 칸 나타나기, 결과 화면 떠오르기 */
+  --motion-sheet: 300ms; /* 바텀 시트 */
+  --motion-collapse: 200ms; /* 접기(.fold). 펼치기는 --motion-base, 접기는 조금 더 빨리 */
+  --motion-stagger: 50ms;
+  --motion-reveal: 650ms; /* 이름 칸 펼침·흐림(M-LG-04) */
+}
+
+/*
+ * 버튼·칩·태그·배지처럼 도형 안에 한 줄로 들어가는 글자를 세로 가운데로 올린다(값은 --text-lift, 글자 크기에 비례).
+ * 글자 크기 클래스(text-*)가 있는 요소에 같이 붙인다. 도형 높이는 바뀌지 않는다.
+ * lift-h: 높이가 고정이고 items-center인 도형. 아래 패딩 2배가 가운데를 그 절반만큼 올린다. 위아래 패딩 클래스와 같이 쓰지 않는다.
+ * lift-py-N · lift-py-[3px]: py-N 대신 쓴다. 위 패딩을 줄이고 아래 패딩을 그만큼 늘린다.
+ */
+@utility lift-h {
+  padding-bottom: calc(var(--text-lift) * 2);
+}
+@utility lift-py-* {
+  padding-top: calc(var(--spacing) * --value(number) - var(--text-lift));
+  padding-top: calc(--value([length]) - var(--text-lift));
+  padding-bottom: calc(var(--spacing) * --value(number) + var(--text-lift));
+  padding-bottom: calc(--value([length]) + var(--text-lift));
+}
+
+/*
+ * 레이아웃 치수: 서로 관계 있는 값을 한 곳에. 클래스에서는 h-(--x), pb-[calc(var(--x)+env(safe-area-inset-bottom))]로 쓴다.
+ * 안전 영역(env)은 변수에 넣지 않고 쓰는 곳에서 더한다.
+ */
+@layer base {
+  :root {
+    /* 하단 탭(BottomBar 2482:35218): 위 페이드 + 알약 + 알약 아래 */
+    --tabbar-top: 14px; /* 위 페이드 14 */
+    --tabbar-pill: 66px; /* 알약 높이 66 */
+    --tabbar-bottom: 16px; /* 알약 아래 16 */
+    --tabbar-h: calc(var(--tabbar-top) + var(--tabbar-pill) + var(--tabbar-bottom)); /* 막대 전체 96: 탭 화면 본문 아래 여백·토스트 위치 */
+    /* Button/FAB(2482:36714) */
+    --fab-h: 48px; /* FAB 높이 48 */
+    --fab-bottom-bare: 24px; /* 하단 탭 없는 화면의 FAB 바닥 24 */
+    --fab-end-gap: 24px; /* 하단 탭 없는 화면에서 FAB 윗변과 본문 끝 사이 24: 본문 아래 여백 96 = 24 + 48 + 24 */
+    /* TopBar/NavBar 높이 56(안전 영역은 box-content + pt로 따로) */
+    --topbar-h: 56px;
+    /* 댓글 입력 줄(PostView·GroupPostView): 위 선 1 + 위아래 10 + 입력 44 + 10 = 65. 아래는 max(10, 안전 영역) */
+    --comment-bar-pad: 10px; /* 줄 위·아래 안쪽 여백 10 */
+    --comment-input-h: 44px; /* 입력칸(과 댓글 못 다는 안내) 높이 44 */
+    --comment-bar-h: calc(1px + var(--comment-bar-pad) + var(--comment-input-h) + var(--comment-bar-pad)); /* 65: 본문 아래 여백·토스트 */
+    /* 토스트와 바로 아래 고정 요소 사이 간격 12(하단 탭 위는 10) */
+    --toast-gap: 12px;
+    /* 도형 안 글자 올림(아래 lift-h · lift-py-*): Noto Sans KR 글자는 줄 상자 중앙보다 글자 크기의 6% 아래에 놓인다(브라우저 실측) */
+    --text-lift: 0.06em;
+    /* 온보딩 결과 화면 틀(M-LG-02·M-LG-04 결과·신청 확인) */
+    --onboard-top: 72px; /* 위 여백 72 */
+    --onboard-bottom: 56px; /* 아래 여백 최소 56(안전 영역과 max) */
+    /* 위아래 층: 토스트 50 > 하단 탭·FAB 40 > 화면 하단 고정 줄 30 > sticky 바·건너뛰기 10. 시트·팝업은 <dialog> top layer */
+    --z-sticky: 10;
+    --z-bottom-bar: 30;
+    --z-nav: 40;
+    --z-coach: 45; /* 첫 미션 완료 안내: 하단 탭 위(코치마크·환영 패널은 <dialog> top layer) */
+    --z-toast: 50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background: var(--color-bg-default);
+    color: var(--color-text-primary);
+  }
+  /* 시트·팝업이 열리면 뒤 스크롤을 막는다 (네이티브 <dialog> showModal) */
+  /* 피드는 직접 당겨서 새로 고치므로 브라우저 자체 새로 고침·튕김을 끈다 (FeedView) */
+  html:has([data-pull-refresh]) {
+    overscroll-behavior-y: none;
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  /* Overlay/Dim(2087:11025): #1a1f29 50% ≈ grey/900 50% */
+  dialog::backdrop {
+    background: rgb(25 31 40 / 0.5); /* grey/900, 인앱 브라우저 호환을 위해 값으로 */
+  }
+}
+
+@layer components {
+  /* 바텀 시트(components/ui/Sheet) 등장·퇴장. @starting-style을 모르는 브라우저(iOS 17.4 이하, WebView 116 이하)는 바로 뜬다 */
+  .sheet {
+    transform: translateY(100%);
+    transition: transform var(--motion-sheet) var(--ease-drawer);
+  }
+  .sheet[open] {
+    transform: none;
+  }
+  .sheet:not([open]) {
+    pointer-events: none; /* 내려가는 중인 시트는 누르지 않는다 */
+  }
+  .sheet::backdrop {
+    opacity: 0;
+    transition: opacity var(--motion-sheet) var(--ease-drawer);
+  }
+  .sheet[open]::backdrop {
+    opacity: 1;
+  }
+  @starting-style {
+    .sheet[open] {
+      transform: translateY(100%);
+    }
+    .sheet[open]::backdrop {
+      opacity: 0;
+    }
+  }
+  /* 퇴장은 top layer를 붙잡아 둘 수 있는 곳(overlay 지원, Chromium)만. Safari는 overlay가 없어 닫는 즉시 사라진다 */
+  @supports (overlay: auto) {
+    .sheet {
+      transition-property: transform, display, overlay;
+      transition-behavior: allow-discrete;
+    }
+    .sheet::backdrop {
+      transition-property: opacity, display, overlay;
+      transition-behavior: allow-discrete;
+    }
+  }
+
+  /* 스켈레톤 도형: 빛 줄기가 왼쪽에서 오른쪽으로 지나간다. 금방 끝나는 로딩에서는 안 보이게 0.3초 뒤부터 */
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-bg-placeholder);
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.65), transparent);
+    transform: translateX(-100%);
+    animation: shimmer 1.4s 0.3s ease-in-out infinite;
+  }
+
+  /* 한 번 나타나는 요소(결과 화면): 아래에서 살짝 떠오른다. 시차는 [--i:n] */
+  .rise {
+    animation: rise var(--motion-base) var(--ease-enter) both;
+    animation-delay: calc(var(--i, 0) * var(--motion-stagger));
+  }
+
+  /* 첫 미션(spec 5장): 코치마크 구멍 둘레 펄스(Coachmark/Pulse 6014:11033), 완료 안내 탭 빛남, 환영·축하 패널 */
+  .coach-pulse {
+    animation: coach-pulse 1.2s var(--ease-enter) infinite;
+  }
+  .tab-glow {
+    animation: tab-glow 1.6s ease-in-out infinite;
+  }
+  .panel-in {
+    animation: panel-in 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both; /* ease-out-back */
+  }
+  .dim-in {
+    animation: fade-in 200ms var(--ease-enter) both;
+  }
+
+  /*
+   * 접고 펴는 영역(첫 미션 카드 FM-ANIM): 행 높이를 1fr ↔ 0fr로 바꿔 내용 높이까지 부드럽게 늘고 준다(높이를 재지 않음, 아래 콘텐츠도 같이 밀림).
+   * 자식 하나만 두고 그 자식이 overflow hidden. 여백은 그 자식 안쪽에 둔다(자식 자체의 패딩은 0fr이 되어도 남는다).
+   * transition이라 연타하면 지금 높이에서 방향을 바꾼다. 처음 그릴 때는 transition이 없어 저장된 상태로 바로 보인다.
+   * 접힘: visibility는 접는 시간이 끝난 뒤 hidden(그동안은 보임), 펼침: 바로 visible. 포커스·낭독기는 화면의 inert가 바로 막는다.
+   * grid-template-rows 전환은 Safari 16·Chrome 107 이상. 그 아래 브라우저는 바로 바뀐다.
+   */
+  .fold {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition:
+      grid-template-rows var(--motion-base) var(--ease-enter),
+      opacity var(--motion-base) var(--ease-enter);
+  }
+  .fold > * {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .fold[data-collapsed] {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      grid-template-rows var(--motion-collapse) var(--ease-enter),
+      opacity var(--motion-collapse) var(--ease-enter),
+      visibility 0s linear var(--motion-collapse);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .coach-pulse,
+    .tab-glow {
+      animation: none;
+    }
+    .panel-in {
+      animation-name: fade-in;
+    }
+    .fold,
+    .fold[data-collapsed] {
+      transition: none;
+    }
+    .sheet,
+    .sheet[open] {
+      transform: none;
+      transition-property: opacity;
+    }
+    .sheet {
+      opacity: 0;
+    }
+    .sheet[open] {
+      opacity: 1;
+    }
+    @starting-style {
+      .sheet[open] {
+        transform: none;
+        opacity: 0;
+      }
+    }
+    .rise {
+      animation-name: fade-in;
+    }
+    .skeleton::after {
+      animation: none;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes coach-pulse {
+  /* Start(인셋 0) → End(가로 8%·세로 21% 밖, 투명) */
+  to {
+    opacity: 0;
+    transform: scale(1.17, 1.42);
+  }
+}
+@keyframes tab-glow {
+  50% {
+    box-shadow: 0 0 0 6px rgb(71 187 121 / 0.18); /* green/500(#47bb79) 18%, 인앱 브라우저 호환을 위해 값으로 */
+  }
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}

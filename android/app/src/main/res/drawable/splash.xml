@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 세로 화면: 이미지를 늘리지 않고 가운데에 맞춰 잘라 보여 로고 비율을 지킨다. 가로 화면은 drawable-land-*/splash.png(늘어남) -->
+<!-- shortcut: 이미지가 480x1000dp라 그보다 큰 화면(태블릿)은 가장자리에 단색이 보인다, 태블릿을 지원하게 되면 이미지를 키운다 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/splash_fallback" />
+    <item>
+        <bitmap android:gravity="center" android:src="@drawable/splash_port" />
+    </item>
+</layer-list>

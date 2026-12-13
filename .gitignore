@@ -1,0 +1,17 @@
+node_modules/
+.next/
+.env*
+!.env.example
+.vercel/
+_workspace/
+*.tsbuildinfo
+next-env.d.ts
+.claude/settings.local.json
+/coverage
+/out/
+/build
+*.pem
+npm-debug.log*
+.DS_Store
+*.jks
+*.keystore
